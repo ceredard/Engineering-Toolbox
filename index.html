@@ -815,6 +815,7 @@
   .tdraw .belt{fill:none;stroke:var(--d-ink);stroke-width:4;stroke-linejoin:round;}
   @media (max-width:900px){ .drive-split{grid-template-columns:1fr;} }
 
+  .maker-foot{margin-top:34px;padding-top:6px;border-top:1px solid var(--rule-faint);font-size:13px;font-style:italic;color:var(--muted);text-align:left;}
   /* FRC calculators (from ReCalc) */
   #panel-frc .sub-tabs{margin-bottom:18px;}
   .frc-u{font-variant:normal;font-style:italic;color:var(--muted);font-size:13.5px;}
@@ -860,6 +861,9 @@
   .frc-busy{opacity:.55;transition:opacity .2s;}
   #panel-frc .drive-fig{min-height:120px;}
   @media (max-width:620px){ .frc-charts{grid-template-columns:1fr;} }
+  .frc-credit-box{border:1px solid var(--rule-strong);padding:9px 14px;margin:0 0 14px;font-size:15px;line-height:1.5;max-width:80ch;color:var(--text);}
+  .frc-credit-box strong{color:var(--head);}
+  .frc-credit-box a{color:var(--head);text-underline-offset:2px;}
 
   /* clearance holes */
   .cl-table td{white-space:nowrap;}
@@ -2116,7 +2120,8 @@
 
 <!-- FRC (ReCalc) -->
 <div class="panel" id="panel-frc">
-<div class="info-note">Calculators for FIRST Robotics mechanisms. The math, the motor data and the vendor parts lists come from <a href="https://reca.lc/" target="_blank" rel="noopener">ReCalc</a> by Justin Tervay; motor, arm, elevator and flywheel runs use the same WPILib physics simulation ReCalc uses, built into this file so it works offline. <span id="frc-status" class="frc-status">Loading the simulator&hellip;</span></div>
+<div class="frc-credit-box"><strong>Credit:</strong> every calculator on this tab is adapted from <a href="https://reca.lc/" target="_blank" rel="noopener">ReCalc</a>, the free FRC mechanism calculator created by Justin Tervay (<a href="https://github.com/tervay/recalc" target="_blank" rel="noopener">source</a>). Its math, motor data and vendor parts lists are used here under the MIT License. Thank you to ReCalc and its contributors.</div>
+<div class="info-note">Belt, chain and gear center distances, gear ratios, a vendor-part ratio finder, motor curves, and intake, elevator, arm and flywheel simulations. The motor, arm, elevator and flywheel runs use the WPILib physics simulation that ReCalc uses, built into this file so it works offline. <span id="frc-status" class="frc-status">Loading the simulator&hellip;</span></div>
 <div class="sub-tabs" id="frcnav"><button class="sub-tab active" data-sub="belts" onclick="frcSub('belts',this)">Belts</button><button class="sub-tab" data-sub="chains" onclick="frcSub('chains',this)">Chains</button><button class="sub-tab" data-sub="gears" onclick="frcSub('gears',this)">Gears</button><button class="sub-tab" data-sub="ratio" onclick="frcSub('ratio',this)">Ratio</button><button class="sub-tab" data-sub="finder" onclick="frcSub('finder',this)">Ratio finder</button><button class="sub-tab" data-sub="motors" onclick="frcSub('motors',this)">Motors</button><button class="sub-tab" data-sub="intake" onclick="frcSub('intake',this)">Intake</button><button class="sub-tab" data-sub="linear" onclick="frcSub('linear',this)">Linear</button><button class="sub-tab" data-sub="arm" onclick="frcSub('arm',this)">Arm</button><button class="sub-tab" data-sub="flywheel" onclick="frcSub('flywheel',this)">Flywheel</button></div>
 <div id="frc-belts">
 <div class="finder-grid"><div class="finder-field"><label for="fb-prof">Belt profile</label><select id="fb-prof" data-frc><option value="3">GT2 3 mm</option><option value="5" selected>HTD 5 mm</option><option value="6.35">RT25 (0.25 in)</option><option value="custom">Other pitch</option></select></div><div class="finder-field"><label for="fb-pitch">Pitch <span class="frc-u">(mm)</span></label><input type="number" id="fb-pitch" value="5" step="any" data-frc></div><div class="finder-field"><label for="fb-inc">Belt tooth increment</label><input type="number" id="fb-inc" value="5" step="1" min="1" title="Stock belts usually come in steps of 5 teeth (RT25: 8)." data-frc></div><div class="finder-field"><label for="fb-p1">Pulley 1 teeth</label><input type="number" id="fb-p1" value="16" step="1" min="1" data-frc></div><div class="finder-field"><label for="fb-p2">Pulley 2 teeth</label><input type="number" id="fb-p2" value="24" step="1" min="1" data-frc></div><div class="finder-field"><label for="fb-unit">Length unit</label><select id="fb-unit" data-frc><option value="in" selected>inch</option><option value="mm">mm</option></select></div><div class="finder-field"><label for="fb-c">Target center distance</label><input type="number" id="fb-c" value="5" step="any" data-frc></div><div class="finder-field"><label for="fb-x">Extra center</label><input type="number" id="fb-x" value="0" step="any" title="Mounting allowance added to the solved center distance, for example to take up slack." data-frc></div></div>
@@ -2234,6 +2239,7 @@ The WPILib simulation code compiled into this file also includes Eigen
 (Mozilla Public License 2.0, source at https://eigen.tuxfamily.org).</pre></details>
 </div>
 </main>
+<footer class="maker-foot">Created by Redard Engineering</footer>
 </div>
 
 <script>
